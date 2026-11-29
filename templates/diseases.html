@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Informasi Penyakit Daun Tomat</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            🍃 Tomato Leaf
+            <span>Detection</span>
+        </div>
+
+        <nav>
+            <a href="/">⌂ Beranda</a>
+            <a href="/detect">▣ Deteksi Penyakit</a>
+            <a href="/history">◷ Riwayat Deteksi</a>
+            <a href="/diseases" class="active">▤ Informasi Penyakit</a>
+            <a href="/about">ⓘ Tentang Aplikasi</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <h1>Informasi Penyakit Daun Tomat</h1>
+        <p class="disease-intro">
+            Kenali gejala umum pada 10 kategori yang digunakan oleh model.
+            Periksa bagian bawah daun dan perkembangan gejala pada tanaman.
+        </p>
+
+        <div class="disease-grid">
+            <article class="disease-card">
+                <h2>Bacterial Spot</h2>
+                <h3>Gejala umum</h3>
+                <p>Bercak kecil gelap atau tampak basah pada daun; buah dapat memiliki bercak kasar.</p>
+                <h3>Langkah awal</h3>
+                <p>Gunakan benih sehat, hindari membasahi daun saat menyiram, bersihkan sisa tanaman, dan lakukan rotasi tanaman.</p>
+            </article>
+
+            <article class="disease-card">
+                <h2>Early Blight</h2>
+                <h3>Gejala umum</h3>
+                <p>Bercak cokelat dengan lingkaran menyerupai target, sering mulai dari daun bagian bawah dan disertai daun menguning.</p>
+                <h3>Langkah awal</h3>
+                <p>Buang daun yang terinfeksi, beri jarak dan sirkulasi udara yang cukup, gunakan mulsa, dan hindari penyiraman dari atas.</p>
+            </article>
+
+            <article class="disease-card">
+                <h2>Late Blight</h2>
+                <h3>Gejala umum</h3>
+                <p>Bercak gelap seperti basah yang dapat meluas dengan cepat; pada kondisi lembap dapat terlihat pertumbuhan putih di bawah daun.</p>
+                <h3>Langkah awal</h3>
+                <p>Segera pisahkan atau buang bagian/tanaman yang terinfeksi, hindari bekerja pada tanaman saat basah, dan pantau penyebaran di sekitar kebun.</p>
+            </article>
+
+            <article class="disease-card">
+                <h2>Leaf Mold</h2>
+                <h3>Gejala umum</h3>
+                <p>Area kekuningan pada permukaan atas daun dengan lapisan seperti beludru berwarna zaitun atau abu-abu di bawahnya.</p>
+                <h3>Langkah awal</h3>
+                <p>Tingkatkan ventilasi, kurangi kelembapan berlebih, beri jarak antartanaman, dan bersihkan sisa daun terinfeksi.</p>
+            </article>
+
+            <article class="disease-card">
+                <h2>Septoria Leaf Spot</h2>
+                <h3>Gejala umum</h3>
+                <p>Bercak bulat kecil dengan tepi gelap, bagian tengah pucat, dan titik-titik hitam kecil; biasanya muncul pada daun bawah.</p>
+                <h3>Langkah awal</h3>
+                <p>Buang daun terinfeksi, gunakan mulsa agar percikan tanah berkurang, lakukan rotasi tanaman, dan hindari membasahi daun.</p>
+            </article>
+
+            <article class="disease-card">
+                <h2>Spider Mites</h2>
+                <h3>Gejala umum</h3>
+                <p>Bintik-bintik pucat, daun tampak kusam atau perunggu, dan kadang ada jaring halus di bawah daun.</p>
+                <h3>Langkah awal</h3>
+                <p>Periksa bagian bawah daun, bilas tanaman dengan air, dan jaga keberadaan predator alami. Hindari pestisida sembarangan.</p>
+            </article>
+
+            <article class="disease-card">
+                <h2>Target Spot</h2>
+                <h3>Gejala umum</h3>
+                <p>Bercak cokelat membulat dengan pola lingkaran konsentris; gejala dapat muncul pada daun dan buah.</p>
+                <h3>Langkah awal</h3>
+                <p>Jaga sirkulasi udara, bersihkan sisa tanaman terinfeksi, lakukan rotasi tanaman, dan hindari daun terlalu lama basah.</p>
+            </article>
+
+            <article class="disease-card">
+                <h2>Tomato Yellow Leaf Curl Virus</h2>
+                <h3>Gejala umum</h3>
+                <p>Daun muda menguning dan menggulung ke atas, pertumbuhan kerdil, serta bunga dapat mudah gugur. Kutu kebul dapat menyebarkan virus ini.</p>
+                <h3>Langkah awal</h3>
+                <p>Gunakan varietas tahan bila tersedia, kendalikan kutu kebul secara terpadu, bersihkan gulma inang, dan singkirkan tanaman yang terinfeksi berat.</p>
+            </article>
+
+            <article class="disease-card">
+                <h2>Tomato Mosaic Virus</h2>
+                <h3>Gejala umum</h3>
+                <p>Pola warna hijau muda dan tua seperti mosaik, daun dapat menyempit atau berubah bentuk, dan pertumbuhan tanaman terganggu.</p>
+                <h3>Langkah awal</h3>
+                <p>Bersihkan tangan dan alat setelah menangani tanaman, gunakan benih sehat, dan singkirkan tanaman yang terinfeksi. Tidak ada obat untuk menyembuhkan tanaman yang sudah terinfeksi virus.</p>
+            </article>
+
+            <article class="disease-card healthy-card">
+                <h2>Healthy (Sehat)</h2>
+                <h3>Tanda umum</h3>
+                <p>Daun berwarna relatif merata, tidak menunjukkan bercak atau pola mosaik yang mencurigakan, dan pertumbuhan tanaman tampak normal.</p>
+                <h3>Perawatan</h3>
+                <p>Lanjutkan penyiraman pada pangkal tanaman, jaga jarak tanam, dan pantau daun secara rutin agar perubahan awal cepat diketahui.</p>
+            </article>
+        </div>
+
+        <aside class="disease-note" role="note">
+            <strong>Catatan:</strong> Gejala beberapa penyakit dapat terlihat mirip.
+            Hasil model dan informasi ini hanya panduan awal, bukan diagnosis pasti.
+            Ikuti petunjuk label produk dan anjuran penyuluh pertanian setempat.
+        </aside>
+    </main>
+
+</body>
+</html>

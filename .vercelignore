@@ -1,0 +1,6 @@
+venv/
+instance/
+static/uploads/
+__pycache__/
+model/Tomato_Disease_WebApp_Artifacts/confusion_matrix_twostage.png
+model/Tomato_Disease_WebApp_Artifacts/learning_curves_twostage.png

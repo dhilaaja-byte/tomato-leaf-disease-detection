@@ -1,0 +1,6 @@
+flask
+pillow
+numpy
+tensorflow==2.21.0
+vercel-blob>=0.5.0,<1.0
+psycopg[binary]>=3.2,<4

@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tomato Leaf Disease Detection</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🍃 Tomato Leaf
+            <span>Detection</span>
+        </div>
+
+        <nav>
+            <a href="/" class="active">⌂ Beranda</a>
+            <a href="/detect">▣ Deteksi Penyakit</a>
+            <a href="/history">◷ Riwayat Deteksi</a>
+            <a href="/diseases">▤ Informasi Penyakit</a>
+            <a href="/about">ⓘ Tentang Aplikasi</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <h1>Deteksi Penyakit Daun Tomat</h1>
+
+                <h2>Berbasis Citra Digital</h2>
+
+                <p>
+                    Identifikasi jenis penyakit daun tomat
+                    secara cepat dan mudah menggunakan
+                    teknologi Machine Learning.
+                </p>
+
+                <a href="/detect" class="button">
+    Mulai Deteksi →
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+                <img
+                src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=800"
+                alt="Tanaman tomat">
+            </div>
+
+        </section>
+
+        <!-- FITUR -->
+        <section class="features">
+
+            <div class="feature-card">
+                <h2>⚡</h2>
+                <h3>Cepat</h3>
+                <p>Proses deteksi dalam hitungan detik.</p>
+            </div>
+
+            <div class="feature-card">
+                <h2>◎</h2>
+                <h3>Akurat</h3>
+                <p>Klasifikasi penyakit menggunakan model AI.</p>
+            </div>
+
+            <div class="feature-card">
+                <h2>🍃</h2>
+                <h3>Mudah</h3>
+                <p>Cukup unggah gambar daun tomat.</p>
+            </div>
+
+        </section>
+
+        <!-- JENIS KLASIFIKASI -->
+        
+<!-- KATEGORI DETEKSI -->
+<section class="classification">
+
+    <h2>10 Kategori Klasifikasi</h2>
+
+    <p>
+        Model MobileNetV3-Large dapat mengenali
+        10 kategori kondisi daun tomat.
+    </p>
+
+    <div class="category-list">
+
+        <div class="category">
+            <h3>01. Bacterial Spot</h3>
+            <p>Kategori penyakit daun tomat.</p>
+        </div>
+
+        <div class="category">
+            <h3>02. Early Blight</h3>
+            <p>Kategori penyakit daun tomat.</p>
+        </div>
+
+        <div class="category">
+            <h3>03. Late Blight</h3>
+            <p>Kategori penyakit daun tomat.</p>
+        </div>
+
+        <div class="category">
+            <h3>04. Leaf Mold</h3>
+            <p>Kategori penyakit daun tomat.</p>
+        </div>
+
+        <div class="category">
+            <h3>05. Septoria Leaf Spot</h3>
+            <p>Kategori penyakit daun tomat.</p>
+        </div>
+
+        <div class="category">
+            <h3>06. Spider Mites</h3>
+            <p>Kategori gangguan pada daun tomat.</p>
+        </div>
+
+        <div class="category">
+            <h3>07. Target Spot</h3>
+            <p>Kategori penyakit daun tomat.</p>
+        </div>
+
+        <div class="category">
+            <h3>08. Yellow Leaf Curl Virus</h3>
+            <p>Kategori penyakit daun tomat.</p>
+        </div>
+
+        <div class="category">
+            <h3>09. Tomato Mosaic Virus</h3>
+            <p>Kategori penyakit daun tomat.</p>
+        </div>
+
+        <div class="category">
+            <h3>10. Healthy</h3>
+            <p>Kategori daun tomat sehat.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="classification">
+
+    <h2>Metode yang Digunakan</h2>
+
+    <div class="category-list">
+
+        <div class="category">
+            <h3>MobileNetV3-Large</h3>
+            <p>
+                Arsitektur Deep Learning untuk
+                ekstraksi fitur dan klasifikasi citra.
+            </p>
+        </div>
+
+        <div class="category">
+            <h3>Transfer Learning</h3>
+            <p>
+                Memanfaatkan bobot pretrained
+                ImageNet sebagai model awal.
+            </p>
+        </div>
+
+        <div class="category">
+            <h3>Fine-Tuning</h3>
+            <p>
+                Penyesuaian sebagian lapisan model
+                terhadap dataset daun tomat.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+</body>
+</html>
+
+           

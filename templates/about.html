@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tentang Aplikasi</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            🍃 Tomato Leaf
+            <span>Detection</span>
+        </div>
+
+        <nav>
+            <a href="/">⌂ Beranda</a>
+            <a href="/detect">▣ Deteksi Penyakit</a>
+            <a href="/history">◷ Riwayat Deteksi</a>
+            <a href="/diseases">▤ Informasi Penyakit</a>
+            <a href="/about" class="active">ⓘ Tentang Aplikasi</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <h1>Tentang Tomato Leaf Detection</h1>
+        <p class="about-intro">
+            Aplikasi ini membantu pengguna mengenali kondisi daun tomat
+            melalui gambar dan memberikan informasi awal tentang kategori
+            yang diprediksi oleh model.
+        </p>
+
+        <section class="about-panel">
+            <h2>Tujuan Aplikasi</h2>
+            <p>
+                Pengguna dapat mengunggah gambar atau mengambil foto daun
+                menggunakan kamera. Sistem kemudian memproses gambar dengan
+                model klasifikasi dan menampilkan prediksi beserta tingkat
+                keyakinannya.
+            </p>
+        </section>
+
+        <section class="features about-features">
+            <article class="feature-card about-card">
+                <h2>🧠</h2>
+                <h3>Model klasifikasi</h3>
+                <p>MobileNetV3-Large mengklasifikasikan gambar ke dalam 10 kategori daun tomat.</p>
+            </article>
+
+            <article class="feature-card about-card">
+                <h2>📷</h2>
+                <h3>Dua cara memasukkan gambar</h3>
+                <p>Gunakan unggahan gambar atau kamera perangkat melalui browser.</p>
+            </article>
+
+            <article class="feature-card about-card">
+                <h2>🗂️</h2>
+                <h3>Riwayat deteksi</h3>
+                <p>Hasil, tingkat keyakinan, waktu, dan gambar deteksi disimpan agar dapat dilihat kembali.</p>
+            </article>
+        </section>
+
+        <aside class="warning about-data-note" role="note">
+            <strong>Privasi pada deployment publik:</strong>
+            riwayat deteksi dibagikan oleh semua pengunjung, dan foto disimpan
+            sebagai Blob publik yang dapat dibuka oleh siapa pun yang memiliki URL-nya.
+        </aside>
+
+        <section class="about-panel about-limitations">
+            <h2>Batasan</h2>
+            <p>
+                Prediksi model adalah panduan awal, bukan diagnosis pasti.
+                Kualitas foto, pencahayaan, dan kemiripan gejala dapat
+                memengaruhi hasil. Periksa kondisi tanaman secara langsung
+                dan konsultasikan dengan penyuluh pertanian bila diperlukan.
+            </p>
+        </section>
+    </main>
+
+</body>
+</html>

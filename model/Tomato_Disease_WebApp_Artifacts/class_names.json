@@ -1,0 +1,33 @@
+{
+    "model_architecture": "MobileNetV3Large",
+    "input_shape": [
+        224,
+        224,
+        3
+    ],
+    "num_classes": 10,
+    "class_names": [
+        "Tomato___Bacterial_spot",
+        "Tomato___Early_blight",
+        "Tomato___Late_blight",
+        "Tomato___Leaf_Mold",
+        "Tomato___Septoria_leaf_spot",
+        "Tomato___Spider_mites Two-spotted_spider_mite",
+        "Tomato___Target_Spot",
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "Tomato___Tomato_mosaic_virus",
+        "Tomato___healthy"
+    ],
+    "index_to_class": {
+        "0": "Tomato___Bacterial_spot",
+        "1": "Tomato___Early_blight",
+        "2": "Tomato___Late_blight",
+        "3": "Tomato___Leaf_Mold",
+        "4": "Tomato___Septoria_leaf_spot",
+        "5": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "6": "Tomato___Target_Spot",
+        "7": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "8": "Tomato___Tomato_mosaic_virus",
+        "9": "Tomato___healthy"
+    }
+}

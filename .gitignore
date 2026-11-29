@@ -1,0 +1,8 @@
+venv/
+.vercel/
+instance/
+static/uploads/
+__pycache__/
+*.py[cod]
+.env
+.env.*

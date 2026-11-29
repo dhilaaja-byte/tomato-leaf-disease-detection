@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Riwayat Deteksi</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            🍃 Tomato Leaf
+            <span>Detection</span>
+        </div>
+
+        <nav>
+            <a href="/">⌂ Beranda</a>
+            <a href="/detect">▣ Deteksi Penyakit</a>
+            <a href="/history" class="active">◷ Riwayat Deteksi</a>
+            <a href="/diseases">▤ Informasi Penyakit</a>
+            <a href="/about">ⓘ Tentang Aplikasi</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <h1>Riwayat Deteksi</h1>
+        <p>Daftar hasil deteksi yang tersimpan di perangkat ini.</p>
+
+        {% if records %}
+        <div class="history-list">
+            {% for record in records %}
+            <article class="history-card">
+                <a class="history-image"
+                   href="{{ record['image_url'] }}"
+                   target="_blank"
+                   rel="noopener">
+                    <img src="{{ record['image_url'] }}"
+                         alt="Gambar yang dideteksi">
+                </a>
+
+                <div class="history-details">
+                    <p class="history-date">{{ record["detected_at"] }}</p>
+                    <h2>{{ record["prediction"]|replace("Tomato___", "")|replace("_", " ") }}</h2>
+
+                    {% if record["is_low_confidence"] %}
+                    <div class="warning" role="note">
+                        Kemungkinan bukan daun tomat atau model kurang yakin.
+                        Confidence: {{ "%.2f"|format(record["confidence"]) }}%.
+                    </div>
+                    {% else %}
+                    <p><strong>Tingkat keyakinan:</strong>
+                        {{ "%.2f"|format(record["confidence"]) }}%</p>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <section class="empty-history">
+            <h2>Belum ada riwayat deteksi</h2>
+            <p>Hasil deteksi akan muncul di sini setelah gambar diproses.</p>
+            <a href="/detect" class="button">Mulai Deteksi</a>
+        </section>
+        {% endif %}
+    </main>
+
+</body>
+</html>

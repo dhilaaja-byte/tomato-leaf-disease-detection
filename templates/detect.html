@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deteksi Penyakit Daun</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🍃 Tomato Leaf
+            <span>Detection</span>
+        </div>
+
+        <nav>
+            <a href="/">⌂ Beranda</a>
+            <a href="/detect" class="active">▣ Deteksi Penyakit</a>
+            <a href="/history">◷ Riwayat Deteksi</a>
+            <a href="/diseases">▤ Informasi Penyakit</a>
+            <a href="/about">ⓘ Tentang Aplikasi</a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Deteksi Penyakit Daun Tomat</h1>
+
+        <p>
+            Unggah gambar atau ambil foto daun tomat menggunakan kamera.
+        </p>
+
+            {% if not image_url %}
+
+        <div class="detection-options">
+            <section class="feature-card">
+                <h2>Unggah Gambar Daun</h2>
+                <p>Pilih gambar daun tomat dari komputer kamu.</p>
+                {% if max_upload_mb %}
+                <p class="upload-limit">Ukuran maksimum: {{ max_upload_mb }} MB.</p>
+                {% endif %}
+                <form method="POST" enctype="multipart/form-data" class="upload-form">
+                    <input type="file"
+                           name="file"
+                           accept=".jpg,.jpeg,.png"
+                           required>
+                    <button type="submit" class="button">
+                        Deteksi Gambar
+                    </button>
+                </form>
+            </section>
+
+            <section class="feature-card camera-card">
+                <h2>Gunakan Kamera</h2>
+                <p>Aktifkan kamera, arahkan ke daun, lalu ambil foto.</p>
+
+                <div class="camera-preview">
+                    <video id="camera-video" class="camera-media" autoplay playsinline muted hidden></video>
+                    <img id="camera-photo" class="camera-media" alt="Foto daun tomat" hidden>
+                    <span id="camera-placeholder">Pratinjau kamera akan tampil di sini.</span>
+                </div>
+
+                <p id="camera-status" class="camera-status" role="status" aria-live="polite"></p>
+
+                <div class="camera-actions">
+                    <button type="button" id="start-camera" class="button">
+                        Aktifkan Kamera
+                    </button>
+                    <button type="button" id="capture-photo" class="button" hidden>
+                        Ambil Foto
+                    </button>
+                    <button type="button" id="retake-photo" class="button" hidden>
+                        Ambil Ulang
+                    </button>
+                    <button type="submit" form="camera-form" id="submit-photo" class="button" hidden>
+                        Deteksi Foto
+                    </button>
+                </div>
+
+                <form id="camera-form" method="POST" enctype="multipart/form-data" hidden>
+                    <input type="file"
+                           name="file"
+                           id="camera-file"
+                           accept="image/jpeg,image/png"
+                           required>
+                </form>
+                <canvas id="camera-canvas" hidden></canvas>
+            </section>
+        </div>
+
+            {% else %}
+
+        <section class="feature-card detection-result">
+            <h2>Gambar Berhasil Diproses</h2>
+
+            <br>
+
+            <img
+                src="{{ image_url }}"
+                alt="Daun tomat"
+                style="width:300px; max-width:100%; border-radius:12px;">
+
+            <div style="margin-top:20px;">
+                {% if is_low_confidence %}
+                <div class="warning" role="alert">
+                    <strong>Peringatan:</strong>
+                    Gambar ini kemungkinan bukan daun tomat. Silakan kirim gambar daun tomat yang benar dan jelas.
+                    <p>Tingkat keyakinan model: {{ "%.2f"|format(prediction[1]) }}%</p>
+                </div>
+                {% else %}
+                <h3>Hasil Prediksi</h3>
+                <p><strong>Penyakit:</strong> {{ prediction[0] }}</p>
+                <p><strong>Tingkat keyakinan:</strong> {{ "%.2f"|format(prediction[1]) }}%</p>
+                {% endif %}
+            </div>
+
+            <br>
+
+            <a href="/detect" class="button">
+                Deteksi Gambar Lain
+            </a>
+
+        </section>
+            {% endif %}
+
+    </main>
+
+    {% if not image_url %}
+    <script>
+        const video = document.getElementById("camera-video");
+        const photo = document.getElementById("camera-photo");
+        const canvas = document.getElementById("camera-canvas");
+        const cameraFile = document.getElementById("camera-file");
+        const placeholder = document.getElementById("camera-placeholder");
+        const status = document.getElementById("camera-status");
+        const startButton = document.getElementById("start-camera");
+        const captureButton = document.getElementById("capture-photo");
+        const retakeButton = document.getElementById("retake-photo");
+        const submitButton = document.getElementById("submit-photo");
+        let cameraStream = null;
+        let photoUrl = null;
+
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach((track) => track.stop());
+                cameraStream = null;
+            }
+        }
+
+        startButton.addEventListener("click", async () => {
+            if (!window.isSecureContext) {
+                status.textContent = "Akses kamera memerlukan HTTPS atau localhost.";
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                status.textContent = "Browser ini tidak mendukung kamera. Gunakan unggah gambar.";
+                return;
+            }
+
+            startButton.disabled = true;
+            status.textContent = "Meminta izin kamera...";
+
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: "environment" } },
+                    audio: false
+                });
+                video.srcObject = cameraStream;
+                video.hidden = false;
+                photo.hidden = true;
+                placeholder.hidden = true;
+                captureButton.hidden = false;
+                startButton.hidden = true;
+                status.textContent = "Kamera aktif. Posisikan daun di dalam bingkai.";
+            } catch (error) {
+                console.error("Tidak dapat mengakses kamera:", error);
+                startButton.disabled = false;
+                status.textContent = error.name === "NotAllowedError"
+                    ? "Izin kamera ditolak. Izinkan akses kamera di browser lalu coba lagi."
+                    : error.name === "NotFoundError"
+                        ? "Kamera tidak ditemukan pada perangkat ini."
+                        : `Kamera tidak dapat dibuka: ${error.message}`;
+            }
+        });
+
+        captureButton.addEventListener("click", () => {
+            if (!video.videoWidth || !video.videoHeight) {
+                status.textContent = "Kamera belum siap. Tunggu sebentar lalu coba lagi.";
+                return;
+            }
+            if (typeof DataTransfer !== "function" || typeof File !== "function") {
+                status.textContent = "Browser ini belum mendukung pengiriman foto kamera. Gunakan unggah gambar.";
+                return;
+            }
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0);
+            canvas.toBlob((blob) => {
+                if (!blob) {
+                    status.textContent = "Foto gagal dibuat. Silakan coba lagi.";
+                    return;
+                }
+
+                const transfer = new DataTransfer();
+                transfer.items.add(new File([blob], "tomato-leaf-capture.jpg", {
+                    type: "image/jpeg"
+                }));
+                cameraFile.files = transfer.files;
+
+                if (photoUrl) {
+                    URL.revokeObjectURL(photoUrl);
+                }
+                photoUrl = URL.createObjectURL(blob);
+                photo.src = photoUrl;
+                photo.hidden = false;
+                video.hidden = true;
+                captureButton.hidden = true;
+                retakeButton.hidden = false;
+                submitButton.hidden = false;
+                status.textContent = "Foto siap dideteksi.";
+                stopCamera();
+            }, "image/jpeg", 0.92);
+        });
+
+        retakeButton.addEventListener("click", () => {
+            cameraFile.value = "";
+            photo.hidden = true;
+            video.hidden = true;
+            retakeButton.hidden = true;
+            submitButton.hidden = true;
+            startButton.hidden = false;
+            startButton.disabled = false;
+            placeholder.hidden = false;
+            status.textContent = "Aktifkan kamera untuk mengambil foto baru.";
+        });
+
+        window.addEventListener("beforeunload", stopCamera);
+    </script>
+    {% endif %}
+
+</body>
+</html>
