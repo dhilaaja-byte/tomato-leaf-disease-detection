@@ -4,17 +4,8 @@
   "functions": {
     "app.py": {
       "maxDuration": 300,
-      "includeFiles": [
-        "model/Tomato_Disease_WebApp_Artifacts/best_mobilenetv3_tomato.keras",
-        "model/Tomato_Disease_WebApp_Artifacts/class_names.json"
-      ],
-      "excludeFiles": [
-        "venv/**",
-        "instance/**",
-        "static/uploads/**",
-        "model/Tomato_Disease_WebApp_Artifacts/confusion_matrix_twostage.png",
-        "model/Tomato_Disease_WebApp_Artifacts/learning_curves_twostage.png"
-      ]
+      "includeFiles": "model/Tomato_Disease_WebApp_Artifacts/{best_mobilenetv3_tomato.keras,class_names.json}",
+      "excludeFiles": "{venv/**,instance/**,static/uploads/**,model/Tomato_Disease_WebApp_Artifacts/confusion_matrix_twostage.png,model/Tomato_Disease_WebApp_Artifacts/learning_curves_twostage.png}"
     }
   }
 }
